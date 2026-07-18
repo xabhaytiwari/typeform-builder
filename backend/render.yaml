@@ -1,0 +1,30 @@
+# Render blueprint for the backend API.
+#
+# Deploy: create a new "Blueprint" on Render pointing at this repo. The service
+# below builds from backend/, mounts a persistent disk for the SQLite file, and
+# seeds sample data on first boot. After the frontend is deployed, set
+# CORS_ORIGINS to its URL in the Render dashboard.
+services:
+  - type: web
+    name: typeform-builder-api
+    runtime: python
+    rootDir: backend
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn app.main:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /health
+    envVars:
+      # SQLite file on the mounted persistent disk (four slashes = absolute path).
+      - key: DATABASE_URL
+        value: sqlite:////var/data/app.db
+      - key: SEED_ON_STARTUP
+        value: "true"
+      # Set this to your deployed frontend origin (e.g. https://your-app.vercel.app).
+      - key: CORS_ORIGINS
+        sync: false
+      - key: PYTHON_VERSION
+        value: "3.12.7"
+    disk:
+      name: data
+      mountPath: /var/data
+      sizeGB: 1

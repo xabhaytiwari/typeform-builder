@@ -23,6 +23,14 @@ def create_app() -> FastAPI:
     # A real deployment would use Alembic migrations instead.
     Base.metadata.create_all(bind=engine)
 
+    # On the hosted deployment, seed sample data on first boot so the demo is
+    # immediately usable. Idempotent: does nothing if the database already has
+    # forms. Imported lazily to avoid a circular import at module load.
+    if settings.seed_on_startup:
+        from app.seed import seed
+
+        seed()
+
     app = FastAPI(title="Typeform Builder API", version="1.0.0")
 
     app.add_middleware(

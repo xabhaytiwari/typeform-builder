@@ -25,6 +25,10 @@ class Settings(BaseSettings):
     # later without a schema change.
     default_creator_id: str = "creator_default"
 
+    # When true, seed sample forms/responses on startup if the database is empty.
+    # Enabled on the hosted deployment so the demo is immediately usable.
+    seed_on_startup: bool = False
+
     @property
     def cors_origin_list(self) -> list[str]:
         return [o.strip() for o in self.cors_origins.split(",") if o.strip()]
