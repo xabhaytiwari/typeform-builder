@@ -1,26 +1,62 @@
 @import "tailwindcss";
 
+/*
+ * Design tokens. The palette is intentionally Typeform-like: a near-black ink,
+ * a confident blue accent, and soft neutral grays for chrome. Exposed as CSS
+ * variables so a form could later carry its own theme (a listed bonus).
+ */
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --tf-ink: #262627;
+  --tf-ink-soft: #4b4b4d;
+  --tf-muted: #6b7280;
+  --tf-line: #e5e7eb;
+  --tf-panel: #fafafa;
+  --tf-bg: #ffffff;
+
+  --tf-accent: #235bff;
+  --tf-accent-hover: #1c49cc;
+  --tf-accent-soft: rgba(35, 91, 255, 0.1);
+
+  --tf-danger: #dc2626;
+  --tf-success: #16a34a;
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-ink: var(--tf-ink);
+  --color-ink-soft: var(--tf-ink-soft);
+  --color-muted: var(--tf-muted);
+  --color-line: var(--tf-line);
+  --color-panel: var(--tf-panel);
+  --color-accent: var(--tf-accent);
+  --color-accent-hover: var(--tf-accent-hover);
+  --color-accent-soft: var(--tf-accent-soft);
+  --color-danger: var(--tf-danger);
+  --color-success: var(--tf-success);
+
+  --font-sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto,
+    Helvetica, Arial, sans-serif;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html,
+body {
+  height: 100%;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--tf-bg);
+  color: var(--tf-ink);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* A subtle, reusable focus ring for keyboard users. */
+.tf-focus-ring:focus-visible {
+  outline: 2px solid var(--tf-accent);
+  outline-offset: 2px;
+}
+
+/* Thin, unobtrusive scrollbars in scrollable panels. */
+.tf-scroll {
+  scrollbar-width: thin;
+  scrollbar-color: var(--tf-line) transparent;
 }
