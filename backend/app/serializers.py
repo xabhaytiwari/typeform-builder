@@ -9,8 +9,10 @@ import json
 
 from app.models.form import Form
 from app.models.question import Question
+from app.models.response import Response
 from app.schemas.form import FormDetail, FormSettings, FormSummary
 from app.schemas.question import QuestionOptions, QuestionOut
+from app.schemas.response import AnswerOut, ResponseListItem, ResponseOut
 
 
 def parse_options(question: Question) -> QuestionOptions | None:
@@ -47,6 +49,28 @@ def form_to_detail(form: Form) -> FormDetail:
         questions=[question_to_out(q) for q in form.questions],
         created_at=form.created_at,
         updated_at=form.updated_at,
+    )
+
+
+def response_to_out(response: Response) -> ResponseOut:
+    return ResponseOut(
+        id=response.id,
+        submitted_at=response.submitted_at,
+        answers=[
+            AnswerOut(
+                question_id=a.question_id,
+                value=json.loads(a.value) if a.value is not None else None,
+            )
+            for a in response.answers
+        ],
+    )
+
+
+def response_to_list_item(response: Response, answer_count: int) -> ResponseListItem:
+    return ResponseListItem(
+        id=response.id,
+        submitted_at=response.submitted_at,
+        answer_count=answer_count,
     )
 
 
