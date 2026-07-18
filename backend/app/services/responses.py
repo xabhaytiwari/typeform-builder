@@ -1,6 +1,8 @@
 """Business logic for submitting and reading form responses."""
 from __future__ import annotations
 
+import csv
+import io
 import json
 
 from sqlalchemy import func, select
@@ -84,3 +86,41 @@ def parse_answer_value(stored: str | None):
     if stored is None:
         return None
     return json.loads(stored)
+
+
+def _format_value(value) -> str:
+    if value is None:
+        return ""
+    if isinstance(value, list):
+        return "; ".join(str(v) for v in value)
+    return str(value)
+
+
+def export_responses_csv(db: Session, form_id: str) -> str:
+    """Build a CSV of every response: one column per question, one row per
+    submission (newest first). Returns the CSV as a string."""
+    form = db.scalar(
+        select(Form).where(Form.id == form_id).options(selectinload(Form.questions))
+    )
+    if form is None:
+        raise NotFoundError(f"Form '{form_id}' not found")
+
+    questions = list(form.questions)
+    buffer = io.StringIO()
+    writer = csv.writer(buffer)
+    writer.writerow(["Submitted at", *[q.title or "Untitled question" for q in questions]])
+
+    responses = db.scalars(
+        select(Response)
+        .where(Response.form_id == form_id)
+        .order_by(Response.submitted_at.desc())
+        .options(selectinload(Response.answers))
+    ).all()
+
+    for response in responses:
+        by_question = {a.question_id: parse_answer_value(a.value) for a in response.answers}
+        row = [response.submitted_at.isoformat()]
+        row.extend(_format_value(by_question.get(q.id)) for q in questions)
+        writer.writerow(row)
+
+    return buffer.getvalue()

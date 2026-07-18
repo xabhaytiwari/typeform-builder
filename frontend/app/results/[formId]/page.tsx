@@ -13,6 +13,7 @@ import { EmptyState } from "@/components/ui/EmptyState";
 import { PageLoader } from "@/components/ui/Spinner";
 import { useToast } from "@/components/ui/Toast";
 import { cn } from "@/lib/cn";
+import { responsesCsvUrl } from "@/lib/api";
 import { useForm, usePublishForm, useUnpublishForm } from "@/lib/hooks/forms";
 import { useResponses, useStats } from "@/lib/hooks/results";
 
@@ -75,12 +76,21 @@ export default function ResultsPage() {
 
       <main className="tf-scroll flex-1 overflow-y-auto px-6 py-8">
         <div className="mx-auto max-w-4xl">
-          <div className="mb-6">
-            <h1 className="text-2xl font-semibold text-ink">Results</h1>
-            <p className="mt-1 text-sm text-muted">
-              {responses?.total ?? 0}{" "}
-              {responses?.total === 1 ? "response" : "responses"} collected
-            </p>
+          <div className="mb-6 flex items-end justify-between gap-4">
+            <div>
+              <h1 className="text-2xl font-semibold text-ink">Results</h1>
+              <p className="mt-1 text-sm text-muted">
+                {responses?.total ?? 0}{" "}
+                {responses?.total === 1 ? "response" : "responses"} collected
+              </p>
+            </div>
+            {(responses?.total ?? 0) > 0 && (
+              <a href={responsesCsvUrl(formId)} download>
+                <Button variant="secondary" size="sm">
+                  ↓ Export CSV
+                </Button>
+              </a>
+            )}
           </div>
 
           <div className="mb-6 inline-flex rounded-lg border border-line bg-panel p-0.5">

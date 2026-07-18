@@ -48,6 +48,20 @@ def test_list_and_get_response(client):
     assert len(detail["answers"]) == 2
 
 
+def test_export_responses_csv(client):
+    form, public_id, rating, choice = _published_form(client)
+    _submit(client, public_id, rating, choice, 5, "A")
+    _submit(client, public_id, rating, choice, 3, "B")
+
+    resp = client.get(f"{API}/forms/{form['id']}/responses.csv")
+    assert resp.status_code == 200
+    assert resp.headers["content-type"].startswith("text/csv")
+    lines = [line for line in resp.text.splitlines() if line.strip()]
+    # Header + 2 response rows.
+    assert len(lines) == 3
+    assert "Rate us" in lines[0] and "Pick" in lines[0]
+
+
 def test_stats_aggregate_choices_and_ratings(client):
     form, public_id, rating, choice = _published_form(client)
     _submit(client, public_id, rating, choice, 5, "A")

@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 from fastapi import APIRouter, Depends, Query
+from fastapi.responses import Response as FastAPIResponse
 from sqlalchemy.orm import Session
 
 from app.database import get_db
@@ -39,3 +40,17 @@ def get_response(
 @router.get("/stats", response_model=FormStats)
 def get_stats(form_id: str, db: Session = Depends(get_db)) -> FormStats:
     return stats_service.compute_form_stats(db, form_id)
+
+
+@router.get("/responses.csv")
+def export_responses_csv(
+    form_id: str, db: Session = Depends(get_db)
+) -> FastAPIResponse:
+    csv_text = responses_service.export_responses_csv(db, form_id)
+    return FastAPIResponse(
+        content=csv_text,
+        media_type="text/csv",
+        headers={
+            "Content-Disposition": f'attachment; filename="responses-{form_id}.csv"'
+        },
+    )

@@ -149,3 +149,7 @@ export const getResponse = (formId: string, responseId: string) =>
 
 export const getStats = (formId: string) =>
   request<FormStats>(`/forms/${formId}/stats`);
+
+// Full URL for the CSV export endpoint (used directly as a download link).
+export const responsesCsvUrl = (formId: string) =>
+  `${API}/forms/${formId}/responses.csv`;

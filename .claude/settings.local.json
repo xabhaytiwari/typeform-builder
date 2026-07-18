@@ -17,7 +17,9 @@
       "Bash(npm run *)",
       "Bash(curl -s \"http://127.0.0.1:8000/api/v1/forms/bde809786b524dc696f149ae56fe4344/responses?limit=1\")",
       "Bash(python3 -c \"import sys,json; d=json.load\\(sys.stdin\\); print\\('total:', d['total'], '| newest answer_count:', d['items'][0]['answer_count']\\); rid=d['items'][0]['id']; import urllib.request; r=json.load\\(urllib.request.urlopen\\(f'http://127.0.0.1:8000/api/v1/forms/bde809786b524dc696f149ae56fe4344/responses/{rid}'\\)\\); print\\('answers:', [a['value'] for a in r['answers']]\\)\")",
-      "Bash(printf 'web: uvicorn app.main:app --host 0.0.0.0 --port ${PORT:-8000}\\\\n')"
+      "Bash(printf 'web: uvicorn app.main:app --host 0.0.0.0 --port ${PORT:-8000}\\\\n')",
+      "Bash(curl -s \"http://127.0.0.1:8000/api/v1/forms/bde809786b524dc696f149ae56fe4344/responses.csv\")",
+      "Bash(curl -s -D - -o /dev/null \"http://127.0.0.1:8000/api/v1/forms/bde809786b524dc696f149ae56fe4344/responses.csv\")"
     ]
   }
 }
