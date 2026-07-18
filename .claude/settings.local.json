@@ -6,7 +6,9 @@
       "Bash(npm install *)",
       "Bash(rm -f /home/abhaytiwari/Downloads/typeform-builder/frontend/.claude/launch.json)",
       "Bash(rmdir /home/abhaytiwari/Downloads/typeform-builder/frontend/.claude)",
-      "Bash(python3 -c \"import sys,json; print\\('reverted choices:', json.load\\(sys.stdin\\)['options']['choices']\\)\")"
+      "Bash(python3 -c \"import sys,json; print\\('reverted choices:', json.load\\(sys.stdin\\)['options']['choices']\\)\")",
+      "Bash(curl -s \"http://127.0.0.1:8000/api/v1/forms/1af2ce4ae0164261a2cf6d87d4b4640b\")",
+      "Bash(python3 -c \"import sys,json; d=json.load\\(sys.stdin\\); print\\('order:', [q['title'][:18] for q in d['questions']]\\)\")"
     ]
   }
 }

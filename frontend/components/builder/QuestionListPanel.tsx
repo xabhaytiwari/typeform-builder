@@ -1,5 +1,23 @@
 "use client";
 
+import {
+  DndContext,
+  KeyboardSensor,
+  PointerSensor,
+  closestCenter,
+  useSensor,
+  useSensors,
+  type DragEndEvent,
+} from "@dnd-kit/core";
+import {
+  SortableContext,
+  arrayMove,
+  sortableKeyboardCoordinates,
+  useSortable,
+  verticalListSortingStrategy,
+} from "@dnd-kit/sortable";
+import { CSS } from "@dnd-kit/utilities";
+
 import { Button } from "@/components/ui/Button";
 import { cn } from "@/lib/cn";
 import { typeMeta } from "@/lib/questionTypes";
@@ -10,6 +28,7 @@ interface QuestionListPanelProps {
   selectedId: string | null;
   onSelect: (id: string) => void;
   onAdd: () => void;
+  onReorder: (orderedIds: string[]) => void;
 }
 
 export function QuestionListPanel({
@@ -17,7 +36,24 @@ export function QuestionListPanel({
   selectedId,
   onSelect,
   onAdd,
+  onReorder,
 }: QuestionListPanelProps) {
+  const sensors = useSensors(
+    // A small distance threshold so a click still selects without dragging.
+    useSensor(PointerSensor, { activationConstraint: { distance: 5 } }),
+    useSensor(KeyboardSensor, { coordinateGetter: sortableKeyboardCoordinates }),
+  );
+
+  const handleDragEnd = (event: DragEndEvent) => {
+    const { active, over } = event;
+    if (!over || active.id === over.id) return;
+    const oldIndex = questions.findIndex((q) => q.id === active.id);
+    const newIndex = questions.findIndex((q) => q.id === over.id);
+    if (oldIndex === -1 || newIndex === -1) return;
+    const reordered = arrayMove(questions, oldIndex, newIndex);
+    onReorder(reordered.map((q) => q.id));
+  };
+
   return (
     <div className="flex w-72 shrink-0 flex-col border-r border-line bg-panel">
       <div className="flex items-center justify-between px-4 py-3">
@@ -33,17 +69,28 @@ export function QuestionListPanel({
             No questions yet. Add your first one below.
           </p>
         ) : (
-          <ul className="flex flex-col gap-1.5">
-            {questions.map((question, index) => (
-              <QuestionListItem
-                key={question.id}
-                question={question}
-                index={index}
-                selected={question.id === selectedId}
-                onSelect={() => onSelect(question.id)}
-              />
-            ))}
-          </ul>
+          <DndContext
+            sensors={sensors}
+            collisionDetection={closestCenter}
+            onDragEnd={handleDragEnd}
+          >
+            <SortableContext
+              items={questions.map((q) => q.id)}
+              strategy={verticalListSortingStrategy}
+            >
+              <ul className="flex flex-col gap-1.5">
+                {questions.map((question, index) => (
+                  <SortableQuestionItem
+                    key={question.id}
+                    question={question}
+                    index={index}
+                    selected={question.id === selectedId}
+                    onSelect={() => onSelect(question.id)}
+                  />
+                ))}
+              </ul>
+            </SortableContext>
+          </DndContext>
         )}
       </div>
 
@@ -56,34 +103,38 @@ export function QuestionListPanel({
   );
 }
 
-export function QuestionListItem({
+function SortableQuestionItem({
   question,
   index,
   selected,
   onSelect,
-  dragHandleProps,
-  dragging,
 }: {
   question: Question;
   index: number;
   selected: boolean;
   onSelect: () => void;
-  dragHandleProps?: React.HTMLAttributes<HTMLElement>;
-  dragging?: boolean;
 }) {
+  const { attributes, listeners, setNodeRef, transform, transition, isDragging } =
+    useSortable({ id: question.id });
+
   const meta = typeMeta(question.type);
+
   return (
     <li
+      ref={setNodeRef}
+      style={{ transform: CSS.Transform.toString(transform), transition }}
       onClick={onSelect}
       className={cn(
         "group flex cursor-pointer items-center gap-2.5 rounded-lg border bg-white px-2.5 py-2 transition-colors",
         selected ? "border-accent ring-1 ring-accent" : "border-line hover:border-muted",
-        dragging && "opacity-60 shadow-lg",
+        isDragging && "z-10 opacity-70 shadow-lg",
       )}
     >
       <span
-        {...dragHandleProps}
-        className="cursor-grab text-muted opacity-0 transition-opacity group-hover:opacity-100 active:cursor-grabbing"
+        {...attributes}
+        {...listeners}
+        onClick={(e) => e.stopPropagation()}
+        className="cursor-grab touch-none text-muted opacity-0 transition-opacity group-hover:opacity-100 active:cursor-grabbing"
         aria-label="Drag to reorder"
       >
         ⠿

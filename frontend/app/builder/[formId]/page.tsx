@@ -20,6 +20,7 @@ import { useForm, usePublishForm, useRenameForm, useUnpublishForm } from "@/lib/
 import {
   useAddQuestion,
   useDeleteQuestion,
+  useReorderQuestions,
   useUpdateQuestion,
 } from "@/lib/hooks/questions";
 import { useDebouncedCallback } from "@/lib/hooks/useDebouncedCallback";
@@ -41,6 +42,7 @@ export default function BuilderPage() {
   const addQuestion = useAddQuestion(formId);
   const updateQuestion = useUpdateQuestion(formId);
   const deleteQuestion = useDeleteQuestion(formId);
+  const reorderQuestions = useReorderQuestions(formId);
 
   const [selectedId, setSelectedId] = useState<string | null>(null);
   const [title, setTitle] = useState("");
@@ -229,6 +231,11 @@ export default function BuilderPage() {
           selectedId={selectedId}
           onSelect={setSelectedId}
           onAdd={() => setPickerOpen(true)}
+          onReorder={(ids) =>
+            reorderQuestions.mutate(ids, {
+              onError: () => toast("Could not reorder questions", "error"),
+            })
+          }
         />
 
         <BuilderPreview question={selected} index={Math.max(selectedIndex, 0)} />
