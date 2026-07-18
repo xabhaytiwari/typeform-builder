@@ -8,7 +8,15 @@
       "Bash(rmdir /home/abhaytiwari/Downloads/typeform-builder/frontend/.claude)",
       "Bash(python3 -c \"import sys,json; print\\('reverted choices:', json.load\\(sys.stdin\\)['options']['choices']\\)\")",
       "Bash(curl -s \"http://127.0.0.1:8000/api/v1/forms/1af2ce4ae0164261a2cf6d87d4b4640b\")",
-      "Bash(python3 -c \"import sys,json; d=json.load\\(sys.stdin\\); print\\('order:', [q['title'][:18] for q in d['questions']]\\)\")"
+      "Bash(python3 -c \"import sys,json; d=json.load\\(sys.stdin\\); print\\('order:', [q['title'][:18] for q in d['questions']]\\)\")",
+      "Bash(curl -s -o /dev/null -w \"dev server: %{http_code}\\\\n\" http://localhost:3000/dashboard)",
+      "Bash(pkill -f \"next\")",
+      "Bash(nohup npm run dev)",
+      "Bash(disown)",
+      "Bash(curl -s -o /dev/null -w \"dev: %{http_code}\\\\n\" http://localhost:3000/dashboard)",
+      "Bash(npm run *)",
+      "Bash(curl -s \"http://127.0.0.1:8000/api/v1/forms/bde809786b524dc696f149ae56fe4344/responses?limit=1\")",
+      "Bash(python3 -c \"import sys,json; d=json.load\\(sys.stdin\\); print\\('total:', d['total'], '| newest answer_count:', d['items'][0]['answer_count']\\); rid=d['items'][0]['id']; import urllib.request; r=json.load\\(urllib.request.urlopen\\(f'http://127.0.0.1:8000/api/v1/forms/bde809786b524dc696f149ae56fe4344/responses/{rid}'\\)\\); print\\('answers:', [a['value'] for a in r['answers']]\\)\")"
     ]
   }
 }
