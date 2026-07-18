@@ -13,7 +13,7 @@ from app import models  # noqa: F401  (import registers models on Base.metadata)
 from app.config import settings
 from app.database import Base, engine
 from app.errors import ServiceError, ValidationError
-from app.routers import forms
+from app.routers import forms, questions
 
 API_PREFIX = "/api/v1"
 
@@ -45,6 +45,7 @@ def create_app() -> FastAPI:
         return {"status": "ok"}
 
     app.include_router(forms.router, prefix=API_PREFIX)
+    app.include_router(questions.router, prefix=API_PREFIX)
 
     return app
 
