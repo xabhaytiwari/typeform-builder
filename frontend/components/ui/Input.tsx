@@ -6,7 +6,7 @@ import type { InputHTMLAttributes, TextareaHTMLAttributes } from "react";
 import { cn } from "@/lib/cn";
 
 const BASE =
-  "w-full rounded-lg border border-line bg-white px-3.5 py-2.5 text-ink " +
+  "w-full rounded-lg border border-line bg-surface px-3.5 py-2.5 text-ink " +
   "placeholder:text-muted transition-colors tf-focus-ring " +
   "focus:border-accent";
 

@@ -23,7 +23,7 @@ export function BuilderPreview({ question, index }: BuilderPreviewProps) {
   }, [question?.id]);
 
   return (
-    <div className="tf-scroll flex flex-1 items-center justify-center overflow-y-auto bg-white p-6">
+    <div className="tf-scroll flex flex-1 items-center justify-center overflow-y-auto bg-surface p-6">
       <div className="w-full max-w-xl">
         {question ? (
           <div>

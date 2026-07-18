@@ -125,7 +125,7 @@ function SortableQuestionItem({
       style={{ transform: CSS.Transform.toString(transform), transition }}
       onClick={onSelect}
       className={cn(
-        "group flex cursor-pointer items-center gap-2.5 rounded-lg border bg-white px-2.5 py-2 transition-colors",
+        "group flex cursor-pointer items-center gap-2.5 rounded-lg border bg-surface px-2.5 py-2 transition-colors",
         selected ? "border-accent ring-1 ring-accent" : "border-line hover:border-muted",
         isDragging && "z-10 opacity-70 shadow-lg",
       )}

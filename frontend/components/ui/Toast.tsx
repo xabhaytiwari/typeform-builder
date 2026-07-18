@@ -18,9 +18,9 @@ interface ToastContextValue {
 const ToastContext = createContext<ToastContextValue | null>(null);
 
 const STYLES: Record<ToastType, string> = {
-  success: "bg-ink text-white",
-  error: "bg-danger text-white",
-  info: "bg-ink text-white",
+  success: "bg-ink text-on-ink",
+  error: "bg-danger text-on-ink",
+  info: "bg-ink text-on-ink",
 };
 
 const ICONS: Record<ToastType, string> = {

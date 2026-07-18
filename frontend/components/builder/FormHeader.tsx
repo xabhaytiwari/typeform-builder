@@ -4,6 +4,7 @@ import Link from "next/link";
 
 import { Button } from "@/components/ui/Button";
 import { Menu } from "@/components/ui/Menu";
+import { ThemeToggle } from "@/components/ui/ThemeToggle";
 import { cn } from "@/lib/cn";
 import type { FormDetail } from "@/lib/types";
 import { SaveStatus, type SaveState } from "./SaveStatus";
@@ -36,7 +37,7 @@ export function FormHeader({
   const isPublished = form.status === "published";
 
   return (
-    <header className="flex h-14 shrink-0 items-center gap-4 border-b border-line bg-white px-4">
+    <header className="flex h-14 shrink-0 items-center gap-4 border-b border-line bg-surface px-4">
       <Link
         href="/dashboard"
         className="flex h-8 w-8 items-center justify-center rounded-lg text-muted hover:bg-panel"
@@ -76,6 +77,8 @@ export function FormHeader({
 
       <div className="ml-auto flex items-center gap-3">
         <SaveStatus state={saveState} />
+
+        <ThemeToggle />
 
         {onOpenSettings && (
           <button

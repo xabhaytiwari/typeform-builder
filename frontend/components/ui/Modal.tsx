@@ -47,7 +47,7 @@ export function Modal({ open, onClose, title, children, className }: ModalProps)
             aria-modal="true"
             aria-label={title}
             className={cn(
-              "relative z-10 w-full max-w-md rounded-2xl bg-white p-6 shadow-xl",
+              "relative z-10 w-full max-w-md rounded-2xl bg-surface p-6 shadow-xl",
               className,
             )}
             initial={{ opacity: 0, scale: 0.96, y: 8 }}

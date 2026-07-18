@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { motion } from "framer-motion";
 
+import { ThemeToggle } from "@/components/ui/ThemeToggle";
 import { ApiError } from "@/lib/api";
 import { useSubmitResponse } from "@/lib/hooks/public";
 import { validateAnswer } from "@/lib/validation";
@@ -166,7 +167,7 @@ export function FillFlow({ form }: { form: FormDetail }) {
   // ---- Render --------------------------------------------------------------
 
   return (
-    <div className="relative min-h-screen overflow-hidden bg-white">
+    <div className="relative min-h-screen overflow-hidden bg-app">
       {step === "question" && (
         <ProgressBar current={index + 1} total={questions.length} />
       )}
@@ -208,11 +209,13 @@ export function FillFlow({ form }: { form: FormDetail }) {
       {step === "question" && (
         <button
           onClick={goPrev}
-          className="fixed bottom-6 right-6 flex h-9 items-center gap-1 rounded-lg border border-line bg-white px-3 text-sm text-muted shadow-sm hover:text-ink"
+          className="fixed bottom-6 right-6 flex h-9 items-center gap-1 rounded-lg border border-line bg-surface px-3 text-sm text-muted shadow-sm hover:text-ink"
         >
           ← Back
         </button>
       )}
+
+      <ThemeToggle className="fixed bottom-6 left-6 border border-line bg-surface shadow-sm" />
     </div>
   );
 }

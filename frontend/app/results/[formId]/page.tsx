@@ -151,7 +151,7 @@ function SubTab({
       onClick={onClick}
       className={cn(
         "rounded-md px-4 py-1.5 text-sm font-medium transition-colors",
-        active ? "bg-white text-ink shadow-sm" : "text-muted hover:text-ink",
+        active ? "bg-surface text-ink shadow-sm" : "text-muted hover:text-ink",
       )}
     >
       {children}

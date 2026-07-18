@@ -119,14 +119,14 @@ function ChoiceField({ question, value, onChange, onEnter }: FieldProps) {
               "flex items-center gap-3 rounded-xl border-2 px-4 py-3 text-left text-lg transition-colors",
               isSelected
                 ? "border-accent bg-accent-soft text-ink"
-                : "border-line bg-white text-ink-soft hover:border-accent/50",
+                : "border-line bg-surface text-ink-soft hover:border-accent/50",
             )}
           >
             <span
               className={cn(
                 "flex h-7 w-7 shrink-0 items-center justify-center rounded-md border text-sm font-medium",
                 isSelected
-                  ? "border-accent bg-accent text-white"
+                  ? "border-accent bg-accent text-on-ink"
                   : "border-line text-muted",
               )}
             >
@@ -148,7 +148,7 @@ function DropdownField({ question, value, onChange, onEnter }: FieldProps) {
       value={value == null ? "" : String(value)}
       onChange={(e) => onChange(e.target.value)}
       onKeyDown={(e) => e.key === "Enter" && onEnter?.()}
-      className="w-full rounded-xl border-2 border-line bg-white px-4 py-3 text-lg text-ink outline-none focus:border-accent"
+      className="w-full rounded-xl border-2 border-line bg-surface px-4 py-3 text-lg text-ink outline-none focus:border-accent"
     >
       <option value="" disabled>
         Select an option…
@@ -183,7 +183,7 @@ function YesNoField({ value, onChange, onEnter }: FieldProps) {
               "min-w-28 rounded-xl border-2 px-6 py-3 text-lg font-medium transition-colors",
               isSelected
                 ? "border-accent bg-accent-soft text-ink"
-                : "border-line bg-white text-ink-soft hover:border-accent/50",
+                : "border-line bg-surface text-ink-soft hover:border-accent/50",
             )}
           >
             {label}

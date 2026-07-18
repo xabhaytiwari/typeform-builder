@@ -16,7 +16,7 @@ interface FormCardProps {
 
 export function FormCard({ form, onRename, onDuplicate, onDelete }: FormCardProps) {
   return (
-    <div className="group relative flex flex-col rounded-2xl border border-line bg-white p-5 transition-shadow hover:shadow-md">
+    <div className="group relative flex flex-col rounded-2xl border border-line bg-surface p-5 transition-shadow hover:shadow-md">
       <div className="mb-3 flex items-start justify-between">
         <StatusBadge status={form.status} />
         <Menu

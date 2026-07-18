@@ -3,7 +3,14 @@
 /*
  * Design tokens. The palette is intentionally Typeform-like: a near-black ink,
  * a confident blue accent, and soft neutral grays for chrome. Exposed as CSS
- * variables so a form could later carry its own theme (a listed bonus).
+ * variables so themes can swap the whole palette; the dark theme below is
+ * activated by data-theme="dark" on <html> (see ThemeToggle).
+ *
+ *   ink      — primary text; also used as a fill (buttons, toasts)
+ *   on-ink   — text sitting on an ink-colored fill (inverts with the theme)
+ *   surface  — cards, modals, inputs (white in light mode)
+ *   panel    — recessed chrome behind surfaces (sidebars, table headers)
+ *   bg       — the page itself
  */
 :root {
   --tf-ink: #262627;
@@ -11,7 +18,9 @@
   --tf-muted: #6b7280;
   --tf-line: #e5e7eb;
   --tf-panel: #fafafa;
+  --tf-surface: #ffffff;
   --tf-bg: #ffffff;
+  --tf-on-ink: #ffffff;
 
   --tf-accent: #235bff;
   --tf-accent-hover: #1c49cc;
@@ -21,12 +30,36 @@
   --tf-success: #16a34a;
 }
 
+[data-theme="dark"] {
+  --tf-ink: #ececee;
+  --tf-ink-soft: #c7c7cb;
+  --tf-muted: #8f8f96;
+  --tf-line: #2c2c31;
+  --tf-panel: #1a1a1e;
+  --tf-surface: #202024;
+  --tf-bg: #141417;
+  --tf-on-ink: #141417;
+
+  /* Slightly lighter accent for contrast on dark surfaces. */
+  --tf-accent: #6d8bff;
+  --tf-accent-hover: #8aa2ff;
+  --tf-accent-soft: rgba(109, 139, 255, 0.16);
+
+  --tf-danger: #f87171;
+  --tf-success: #4ade80;
+
+  color-scheme: dark;
+}
+
 @theme inline {
   --color-ink: var(--tf-ink);
   --color-ink-soft: var(--tf-ink-soft);
   --color-muted: var(--tf-muted);
   --color-line: var(--tf-line);
   --color-panel: var(--tf-panel);
+  --color-surface: var(--tf-surface);
+  --color-app: var(--tf-bg);
+  --color-on-ink: var(--tf-on-ink);
   --color-accent: var(--tf-accent);
   --color-accent-hover: var(--tf-accent-hover);
   --color-accent-soft: var(--tf-accent-soft);

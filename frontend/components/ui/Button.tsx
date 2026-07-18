@@ -16,11 +16,11 @@ interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
 
 const VARIANTS: Record<Variant, string> = {
   primary:
-    "bg-ink text-white hover:bg-black disabled:hover:bg-ink",
+    "bg-ink text-on-ink hover:opacity-85 disabled:hover:opacity-60",
   secondary:
-    "bg-white text-ink border border-line hover:bg-panel",
+    "bg-surface text-ink border border-line hover:bg-panel",
   ghost: "bg-transparent text-ink-soft hover:bg-panel",
-  danger: "bg-danger text-white hover:brightness-95",
+  danger: "bg-danger text-on-ink hover:brightness-95",
 };
 
 const SIZES: Record<Size, string> = {

@@ -251,7 +251,7 @@ export default function BuilderPage() {
             onDelete={() => setDeletingQuestion(selected)}
           />
         ) : (
-          <div className="flex w-80 shrink-0 items-center justify-center border-l border-line bg-white p-6 text-center text-sm text-muted">
+          <div className="flex w-80 shrink-0 items-center justify-center border-l border-line bg-surface p-6 text-center text-sm text-muted">
             Add a question to get started.
           </div>
         )}

@@ -61,6 +61,11 @@ per-question summary statistics.
   rating/number average·min·max, recent text answers)
 - Export all responses as CSV
 
+**Dark mode**
+- Full dark theme across the dashboard, builder, results, and the public fill
+  flow; respects the OS preference on first visit, toggleable everywhere, and
+  persisted — with no flash on load
+
 **Placeholders** (as allowed by the brief): logic/branching, integrations,
 team sharing, file-upload & payment question types, and theme settings are
 present as "Coming soon" surfaces.

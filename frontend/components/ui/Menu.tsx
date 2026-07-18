@@ -62,7 +62,7 @@ export function Menu({
             exit={{ opacity: 0, scale: 0.96, y: -4 }}
             transition={{ duration: 0.12 }}
             className={cn(
-              "absolute z-20 mt-1 min-w-44 overflow-hidden rounded-xl border border-line bg-white py-1 shadow-lg",
+              "absolute z-20 mt-1 min-w-44 overflow-hidden rounded-xl border border-line bg-surface py-1 shadow-lg",
               align === "right" ? "right-0" : "left-0",
             )}
           >

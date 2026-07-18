@@ -16,7 +16,7 @@ export function SummaryStats({ stats }: { stats: FormStats }) {
 function QuestionStatCard({ stats, index }: { stats: QuestionStats; index: number }) {
   const meta = typeMeta(stats.type);
   return (
-    <div className="rounded-2xl border border-line bg-white p-5">
+    <div className="rounded-2xl border border-line bg-surface p-5">
       <div className="mb-4 flex items-start justify-between gap-3">
         <div className="flex items-start gap-2">
           <span className="text-sm text-muted">{index + 1}.</span>
