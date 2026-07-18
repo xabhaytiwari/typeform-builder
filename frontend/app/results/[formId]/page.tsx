@@ -7,12 +7,16 @@ import { FormHeader } from "@/components/builder/FormHeader";
 import { ShareModal } from "@/components/builder/ShareModal";
 import { ResponseDetail } from "@/components/results/ResponseDetail";
 import { ResponsesTable } from "@/components/results/ResponsesTable";
+import { SummaryStats } from "@/components/results/SummaryStats";
 import { Button } from "@/components/ui/Button";
 import { EmptyState } from "@/components/ui/EmptyState";
 import { PageLoader } from "@/components/ui/Spinner";
 import { useToast } from "@/components/ui/Toast";
+import { cn } from "@/lib/cn";
 import { useForm, usePublishForm, useUnpublishForm } from "@/lib/hooks/forms";
-import { useResponses } from "@/lib/hooks/results";
+import { useResponses, useStats } from "@/lib/hooks/results";
+
+type ResultsTab = "responses" | "summary";
 
 export default function ResultsPage() {
   const { formId } = useParams<{ formId: string }>();
@@ -20,9 +24,11 @@ export default function ResultsPage() {
 
   const { data: form, isLoading: formLoading, isError } = useForm(formId);
   const { data: responses, isLoading: responsesLoading } = useResponses(formId);
+  const { data: stats, isLoading: statsLoading } = useStats(formId);
   const publishForm = usePublishForm(formId);
   const unpublishForm = useUnpublishForm(formId);
 
+  const [tab, setTab] = useState<ResultsTab>("responses");
   const [shareOpen, setShareOpen] = useState(false);
   const [openResponseId, setOpenResponseId] = useState<string | null>(null);
 
@@ -69,25 +75,40 @@ export default function ResultsPage() {
 
       <main className="tf-scroll flex-1 overflow-y-auto px-6 py-8">
         <div className="mx-auto max-w-4xl">
-          <div className="mb-6 flex items-end justify-between">
-            <div>
-              <h1 className="text-2xl font-semibold text-ink">Responses</h1>
-              <p className="mt-1 text-sm text-muted">
-                {responses?.total ?? 0}{" "}
-                {responses?.total === 1 ? "response" : "responses"} collected
-              </p>
-            </div>
+          <div className="mb-6">
+            <h1 className="text-2xl font-semibold text-ink">Results</h1>
+            <p className="mt-1 text-sm text-muted">
+              {responses?.total ?? 0}{" "}
+              {responses?.total === 1 ? "response" : "responses"} collected
+            </p>
           </div>
 
-          {responsesLoading ? (
-            <PageLoader />
-          ) : (
-            <ResponsesTable
-              form={form}
-              items={responses?.items ?? []}
-              onOpen={setOpenResponseId}
-            />
-          )}
+          <div className="mb-6 inline-flex rounded-lg border border-line bg-panel p-0.5">
+            <SubTab active={tab === "responses"} onClick={() => setTab("responses")}>
+              Responses
+            </SubTab>
+            <SubTab active={tab === "summary"} onClick={() => setTab("summary")}>
+              Summary
+            </SubTab>
+          </div>
+
+          {tab === "responses" &&
+            (responsesLoading ? (
+              <PageLoader />
+            ) : (
+              <ResponsesTable
+                form={form}
+                items={responses?.items ?? []}
+                onOpen={setOpenResponseId}
+              />
+            ))}
+
+          {tab === "summary" &&
+            (statsLoading || !stats ? (
+              <PageLoader />
+            ) : (
+              <SummaryStats stats={stats} />
+            ))}
         </div>
       </main>
 
@@ -103,5 +124,27 @@ export default function ResultsPage() {
         onClose={() => setShareOpen(false)}
       />
     </div>
+  );
+}
+
+function SubTab({
+  active,
+  onClick,
+  children,
+}: {
+  active: boolean;
+  onClick: () => void;
+  children: React.ReactNode;
+}) {
+  return (
+    <button
+      onClick={onClick}
+      className={cn(
+        "rounded-md px-4 py-1.5 text-sm font-medium transition-colors",
+        active ? "bg-white text-ink shadow-sm" : "text-muted hover:text-ink",
+      )}
+    >
+      {children}
+    </button>
   );
 }
