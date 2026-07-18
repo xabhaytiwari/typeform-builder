@@ -17,6 +17,7 @@ interface FormHeaderProps {
   onPublish?: () => void;
   onUnpublish?: () => void;
   onShare?: () => void;
+  onOpenSettings?: () => void;
   publishing?: boolean;
 }
 
@@ -29,6 +30,7 @@ export function FormHeader({
   onPublish,
   onUnpublish,
   onShare,
+  onOpenSettings,
   publishing = false,
 }: FormHeaderProps) {
   const isPublished = form.status === "published";
@@ -60,16 +62,31 @@ export function FormHeader({
         <Tab href={`/builder/${form.id}`} active={activeTab === "create"}>
           Create
         </Tab>
+        <button
+          disabled
+          title="Coming soon"
+          className="cursor-not-allowed rounded-lg px-3 py-1.5 text-sm font-medium text-muted/60"
+        >
+          Logic
+        </button>
         <Tab href={`/results/${form.id}`} active={activeTab === "results"}>
           Results
-          {form.status === "published" && (
-            <span className="ml-1 text-xs text-muted">·</span>
-          )}
         </Tab>
       </nav>
 
       <div className="ml-auto flex items-center gap-3">
         <SaveStatus state={saveState} />
+
+        {onOpenSettings && (
+          <button
+            onClick={onOpenSettings}
+            className="flex h-8 w-8 items-center justify-center rounded-lg text-muted hover:bg-panel"
+            aria-label="Form settings"
+            title="Form settings"
+          >
+            ⚙
+          </button>
+        )}
 
         {isPublished && onShare && (
           <Button variant="secondary" size="sm" onClick={onShare}>

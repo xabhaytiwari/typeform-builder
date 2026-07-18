@@ -4,6 +4,7 @@ import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 
 import * as api from "@/lib/api";
 import { queryKeys } from "@/lib/queryKeys";
+import type { FormSettings } from "@/lib/types";
 
 // ---- Dashboard list --------------------------------------------------------
 
@@ -56,6 +57,14 @@ export function useDeleteForm() {
   return useMutation({
     mutationFn: (formId: string) => api.deleteForm(formId),
     onSuccess: () => qc.invalidateQueries({ queryKey: queryKeys.forms }),
+  });
+}
+
+export function useUpdateFormSettings(formId: string) {
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: (settings: FormSettings) => api.updateForm(formId, { settings }),
+    onSuccess: (form) => qc.setQueryData(queryKeys.form(formId), form),
   });
 }
 

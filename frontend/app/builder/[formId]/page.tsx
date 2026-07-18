@@ -8,6 +8,7 @@ import { BuilderPreview } from "@/components/builder/BuilderPreview";
 import { FormHeader } from "@/components/builder/FormHeader";
 import { QuestionEditor } from "@/components/builder/QuestionEditor";
 import { QuestionListPanel } from "@/components/builder/QuestionListPanel";
+import { SettingsModal } from "@/components/builder/SettingsModal";
 import { ShareModal } from "@/components/builder/ShareModal";
 import { TypePickerModal } from "@/components/builder/TypePickerModal";
 import type { SaveState } from "@/components/builder/SaveStatus";
@@ -49,6 +50,7 @@ export default function BuilderPage() {
   const [saveState, setSaveState] = useState<SaveState>("idle");
   const [pickerOpen, setPickerOpen] = useState(false);
   const [shareOpen, setShareOpen] = useState(false);
+  const [settingsOpen, setSettingsOpen] = useState(false);
   const [deletingQuestion, setDeletingQuestion] = useState<Question | null>(null);
 
   const questions = form?.questions ?? [];
@@ -222,6 +224,7 @@ export default function BuilderPage() {
         onPublish={handlePublish}
         onUnpublish={handleUnpublish}
         onShare={() => setShareOpen(true)}
+        onOpenSettings={() => setSettingsOpen(true)}
         publishing={publishForm.isPending}
       />
 
@@ -264,6 +267,12 @@ export default function BuilderPage() {
         open={shareOpen}
         publicId={form.public_id}
         onClose={() => setShareOpen(false)}
+      />
+
+      <SettingsModal
+        form={form}
+        open={settingsOpen}
+        onClose={() => setSettingsOpen(false)}
       />
 
       <ConfirmDialog
