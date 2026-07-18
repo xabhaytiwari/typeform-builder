@@ -5,12 +5,17 @@ routers. Routers are mounted under the ``/api/v1`` prefix as they are added.
 """
 from __future__ import annotations
 
-from fastapi import FastAPI
+from fastapi import FastAPI, Request
 from fastapi.middleware.cors import CORSMiddleware
+from fastapi.responses import JSONResponse
 
 from app import models  # noqa: F401  (import registers models on Base.metadata)
 from app.config import settings
 from app.database import Base, engine
+from app.errors import ServiceError, ValidationError
+from app.routers import forms
+
+API_PREFIX = "/api/v1"
 
 
 def create_app() -> FastAPI:
@@ -28,9 +33,18 @@ def create_app() -> FastAPI:
         allow_headers=["*"],
     )
 
+    @app.exception_handler(ServiceError)
+    def _handle_service_error(_request: Request, exc: ServiceError) -> JSONResponse:
+        body: dict[str, object] = {"detail": exc.message}
+        if isinstance(exc, ValidationError) and exc.errors:
+            body["errors"] = exc.errors
+        return JSONResponse(status_code=exc.status_code, content=body)
+
     @app.get("/health", tags=["meta"])
     def health() -> dict[str, str]:
         return {"status": "ok"}
+
+    app.include_router(forms.router, prefix=API_PREFIX)
 
     return app
 
