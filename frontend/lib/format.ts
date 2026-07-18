@@ -1,5 +1,7 @@
 // Small formatting helpers shared across the UI.
 
+import type { AnswerValue } from "./types";
+
 // Backend timestamps are naive UTC (no timezone suffix); treat them as UTC.
 function parseUtc(iso: string): Date {
   const normalized = /[zZ]|[+-]\d{2}:?\d{2}$/.test(iso) ? iso : `${iso}Z`;
@@ -33,4 +35,11 @@ export function formatDateTime(iso: string): string {
     dateStyle: "medium",
     timeStyle: "short",
   });
+}
+
+// Render an answer value as human-readable text (for tables and detail views).
+export function formatAnswerValue(value: AnswerValue): string {
+  if (value === null || value === undefined || value === "") return "—";
+  if (Array.isArray(value)) return value.length ? value.join(", ") : "—";
+  return String(value);
 }
