@@ -260,10 +260,13 @@ cd backend && source .venv/bin/activate && pytest
 
 - **Frontend → Vercel.** Import the repo, set the **root directory** to
   `frontend`, and set `NEXT_PUBLIC_API_URL` to the backend URL.
-- **Backend → Render.** `backend/render.yaml` defines a web service with a
-  **persistent disk** mounted for the SQLite file (an ephemeral filesystem would
-  wipe data on redeploy), a health check, and `SEED_ON_STARTUP=true`. After the
-  frontend is live, set `CORS_ORIGINS` to its origin.
+- **Backend → Render (free tier).** `backend/render.yaml` defines a Python
+  web service with a health check and `SEED_ON_STARTUP=true` so the demo is
+  immediately usable on first boot. After the frontend is deployed, set
+  `CORS_ORIGINS` to its origin. Free-tier note: SQLite lives on the container's
+  ephemeral filesystem, so responses collected during the demo are wiped on
+  redeploy or a long sleep — the startup seeder repopulates sample data. For
+  durable storage, add a paid disk or point `DATABASE_URL` at a hosted Postgres.
 
 ---
 

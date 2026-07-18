@@ -1,9 +1,16 @@
-# Render blueprint for the backend API.
+# Render blueprint for the backend API (free tier compatible).
 #
 # Deploy: create a new "Blueprint" on Render pointing at this repo. The service
-# below builds from backend/, mounts a persistent disk for the SQLite file, and
-# seeds sample data on first boot. After the frontend is deployed, set
-# CORS_ORIGINS to its URL in the Render dashboard.
+# builds from backend/ and seeds sample data on first boot. After the frontend
+# is deployed, set CORS_ORIGINS to its URL in the Render dashboard.
+#
+# NOTE ON PERSISTENCE: Render's free plan does not include a persistent disk,
+# so SQLite lives in the container's ephemeral filesystem. Data survives
+# request-to-request, but a redeploy (or the free plan's auto-sleep/wake cycle)
+# will reset it. SEED_ON_STARTUP re-seeds sample forms + responses on every
+# cold boot, so the demo is always immediately usable. For durable storage,
+# upgrade to a paid plan and add a `disk:` block, or point DATABASE_URL at a
+# hosted Postgres (Neon/Supabase free tiers).
 services:
   - type: web
     name: typeform-builder-api
@@ -14,17 +21,14 @@ services:
     startCommand: uvicorn app.main:app --host 0.0.0.0 --port $PORT
     healthCheckPath: /health
     envVars:
-      # SQLite file on the mounted persistent disk (four slashes = absolute path).
+      # SQLite file in the container's working directory (ephemeral on free tier).
       - key: DATABASE_URL
-        value: sqlite:////var/data/app.db
+        value: sqlite:///./app.db
       - key: SEED_ON_STARTUP
         value: "true"
-      # Set this to your deployed frontend origin (e.g. https://your-app.vercel.app).
+      # Set this to your deployed frontend origin (e.g. https://your-app.vercel.app)
+      # in the Render dashboard after the frontend is live.
       - key: CORS_ORIGINS
         sync: false
       - key: PYTHON_VERSION
         value: "3.12.7"
-    disk:
-      name: data
-      mountPath: /var/data
-      sizeGB: 1
