@@ -5,8 +5,8 @@ publish them behind a shareable link, fill them through the signature
 one-question-at-a-time conversational flow, and review submissions with
 per-question summary statistics.
 
-- **Demo:** _add your deployed URL here_
-- **Repository:** _add your public GitHub URL here_
+- **Demo:** https://typeform-builder-mocha.vercel.app
+- **Repository:** https://github.com/xabhaytiwari/typeform-builder
 
 | | |
 |---|---|
