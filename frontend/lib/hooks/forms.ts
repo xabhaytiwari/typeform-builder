@@ -58,3 +58,25 @@ export function useDeleteForm() {
     onSuccess: () => qc.invalidateQueries({ queryKey: queryKeys.forms }),
   });
 }
+
+export function usePublishForm(formId: string) {
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: () => api.publishForm(formId),
+    onSuccess: (form) => {
+      qc.setQueryData(queryKeys.form(formId), form);
+      qc.invalidateQueries({ queryKey: queryKeys.forms });
+    },
+  });
+}
+
+export function useUnpublishForm(formId: string) {
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: () => api.unpublishForm(formId),
+    onSuccess: (form) => {
+      qc.setQueryData(queryKeys.form(formId), form);
+      qc.invalidateQueries({ queryKey: queryKeys.forms });
+    },
+  });
+}
