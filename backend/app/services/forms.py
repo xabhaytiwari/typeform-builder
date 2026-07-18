@@ -7,8 +7,9 @@ from sqlalchemy import func, select
 from sqlalchemy.orm import Session, selectinload
 
 from app.config import settings
-from app.errors import NotFoundError
-from app.ids import new_id
+from app.errors import ConflictError, NotFoundError
+from app.ids import new_id, new_public_id
+from app.models.enums import FormStatus
 from app.models.form import Form
 from app.models.question import Question
 from app.models.response import Response
@@ -87,6 +88,46 @@ def delete_form(db: Session, form_id: str) -> None:
     form = _get_form_or_404(db, form_id)
     db.delete(form)
     db.commit()
+
+
+def publish_form(db: Session, form_id: str) -> Form:
+    """Publish a form: mark it published and assign a stable public link.
+
+    A form with no questions cannot be published (nothing to fill in). The
+    ``public_id`` is generated once on first publish and preserved across
+    unpublish/republish so shared links keep working."""
+    form = _get_form_or_404(db, form_id)
+    question_count = db.scalar(
+        select(func.count(Question.id)).where(Question.form_id == form_id)
+    )
+    if not question_count:
+        raise ConflictError("Cannot publish a form with no questions")
+
+    if form.public_id is None:
+        form.public_id = _unique_public_id(db)
+    form.status = FormStatus.PUBLISHED
+    db.commit()
+    return get_form(db, form_id)
+
+
+def unpublish_form(db: Session, form_id: str) -> Form:
+    """Revert a form to draft. The public link stops working but is retained so
+    republishing restores the same URL."""
+    form = _get_form_or_404(db, form_id)
+    form.status = FormStatus.DRAFT
+    db.commit()
+    return get_form(db, form_id)
+
+
+def _unique_public_id(db: Session) -> str:
+    """Generate a public slug, retrying in the astronomically unlikely event of
+    a collision."""
+    for _ in range(10):
+        candidate = new_public_id()
+        exists = db.scalar(select(Form.id).where(Form.public_id == candidate))
+        if exists is None:
+            return candidate
+    raise RuntimeError("Could not generate a unique public id")  # pragma: no cover
 
 
 def duplicate_form(db: Session, form_id: str) -> Form:

@@ -50,3 +50,13 @@ def delete_form(form_id: str, db: Session = Depends(get_db)) -> None:
 )
 def duplicate_form(form_id: str, db: Session = Depends(get_db)) -> FormDetail:
     return form_to_detail(forms_service.duplicate_form(db, form_id))
+
+
+@router.post("/{form_id}/publish", response_model=FormDetail)
+def publish_form(form_id: str, db: Session = Depends(get_db)) -> FormDetail:
+    return form_to_detail(forms_service.publish_form(db, form_id))
+
+
+@router.post("/{form_id}/unpublish", response_model=FormDetail)
+def unpublish_form(form_id: str, db: Session = Depends(get_db)) -> FormDetail:
+    return form_to_detail(forms_service.unpublish_form(db, form_id))
