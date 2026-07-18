@@ -13,7 +13,7 @@ from sqlalchemy import func, select
 
 from app.database import Base, SessionLocal, engine
 from app.models.form import Form
-from app.schemas.form import FormCreate
+from app.schemas.form import FormCreate, FormSettings, FormUpdate
 from app.schemas.question import QuestionCreate, QuestionOptions
 from app.schemas.response import AnswerIn, ResponseCreate
 from app.services import forms as forms_service
@@ -47,6 +47,8 @@ CUSTOMER_FEEDBACK = {
 EVENT_REGISTRATION = {
     "title": "Event Registration",
     "description": "Register for our upcoming product workshop.",
+    # Demonstrates the custom-theme bonus on the public fill page.
+    "theme": "midnight",
     "questions": [
         {"type": "short_text", "title": "Full name", "required": True},
         {"type": "email", "title": "Email address", "required": True},
@@ -105,6 +107,10 @@ def _create_form(db, spec: dict) -> Form:
     form = forms_service.create_form(
         db, FormCreate(title=spec["title"], description=spec["description"])
     )
+    if spec.get("theme"):
+        forms_service.update_form(
+            db, form.id, FormUpdate(settings=FormSettings(theme=spec["theme"]))
+        )
     created_questions = []
     for q in spec["questions"]:
         options = QuestionOptions.model_validate(q["options"]) if q.get("options") else None

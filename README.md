@@ -61,14 +61,16 @@ per-question summary statistics.
   rating/number average·min·max, recent text answers)
 - Export all responses as CSV
 
-**Dark mode**
+**Dark mode & custom themes**
 - Full dark theme across the dashboard, builder, results, and the public fill
   flow; respects the OS preference on first visit, toggleable everywhere, and
   persisted — with no flash on load
+- Per-form custom themes (Midnight, Sunrise, Forest): picked in form settings,
+  applied to the public fill experience via CSS-variable overrides
 
 **Placeholders** (as allowed by the brief): logic/branching, integrations,
-team sharing, file-upload & payment question types, and theme settings are
-present as "Coming soon" surfaces.
+team sharing, and file-upload & payment question types are present as
+"Coming soon" surfaces.
 
 ---
 
@@ -286,5 +288,5 @@ cd backend && source .venv/bin/activate && pytest
 - **Tables are created from the models on startup** for simplicity; a
   production system would use Alembic migrations.
 - Placeholder areas (logic/branching, integrations, team sharing,
-  file-upload/payment types, custom themes) are intentionally non-functional
-  "Coming soon" surfaces.
+  file-upload/payment types) are intentionally non-functional "Coming soon"
+  surfaces.

@@ -6,6 +6,7 @@ import { motion } from "framer-motion";
 import { ThemeToggle } from "@/components/ui/ThemeToggle";
 import { ApiError } from "@/lib/api";
 import { useSubmitResponse } from "@/lib/hooks/public";
+import { isThemed, themeVars } from "@/lib/themes";
 import { validateAnswer } from "@/lib/validation";
 import type { AnswerValue, FormDetail } from "@/lib/types";
 import { ProgressBar } from "./ProgressBar";
@@ -167,7 +168,12 @@ export function FillFlow({ form }: { form: FormDetail }) {
   // ---- Render --------------------------------------------------------------
 
   return (
-    <div className="relative min-h-screen overflow-hidden bg-app">
+    // The form's theme overrides the design tokens for everything inside this
+    // container, so every fill component themes automatically.
+    <div
+      className="relative min-h-screen overflow-hidden bg-app"
+      style={themeVars(form.settings.theme)}
+    >
       {step === "question" && (
         <ProgressBar current={index + 1} total={questions.length} />
       )}
@@ -215,7 +221,10 @@ export function FillFlow({ form }: { form: FormDetail }) {
         </button>
       )}
 
-      <ThemeToggle className="fixed bottom-6 left-6 border border-line bg-surface shadow-sm" />
+      {/* Light/dark toggle only when the creator hasn't fixed a theme. */}
+      {!isThemed(form.settings.theme) && (
+        <ThemeToggle className="fixed bottom-6 left-6 border border-line bg-surface shadow-sm" />
+      )}
     </div>
   );
 }
