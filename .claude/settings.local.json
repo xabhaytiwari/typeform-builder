@@ -3,7 +3,9 @@
     "allow": [
       "Bash(npm --version)",
       "Bash(git --version)",
-      "Bash(npm install *)"
+      "Bash(npm install *)",
+      "Bash(rm -f /home/abhaytiwari/Downloads/typeform-builder/frontend/.claude/launch.json)",
+      "Bash(rmdir /home/abhaytiwari/Downloads/typeform-builder/frontend/.claude)"
     ]
   }
 }
